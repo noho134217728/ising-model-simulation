@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>イジングモデル シミュレーション</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p>作成者：ほの</p>
+    <h1>イジングモデル シミュレーション</h1>
+    <div class="container">
+        <div class="simulation-area">
+            <canvas id="isingCanvas"></canvas>
+        </div>
+        <div class="controls">
+            <h2>コントロールパネル</h2>
+            <div class="control-item">
+                <label for="tempSlider">温度 (T): <span id="tempValue">2.27</span></label>
+                <div class="temp-control-group">
+                    <input type="range" id="tempSlider" min="0.1" max="5" step="0.01" value="2.27">
+                    <button id="criticalTempButton">臨界温度に設定</button>
+                </div>
+            </div>
+            <div class="control-item">
+                <label for="jSlider">結合定数 (J): <span id="jValue">1.0</span></label>
+                <input type="range" id="jSlider" min="-2" max="2" step="0.1" value="1.0">
+            </div>
+            <div class="buttons">
+                <button id="startButton">スタート</button>
+                <button id="stopButton">ストップ</button>
+                <button id="resetButton">リセット</button>
+            </div>
+        </div>
+    </div>
+    <div class="charts-area">
+        <div class="chart-container">
+            <h3>磁化</h3>
+            <canvas id="magnetizationChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>エネルギー</h3>
+            <canvas id="energyChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>比熱</h3>
+            <canvas id="specificHeatChart"></canvas>
+        </div>
+    </div>
+
+    <div class="explanation">
+        <h2>使用した数値計算手法について</h2>
+        <p>
+            このシミュレーションでは、<strong>メトロポリス・ヘイスティングス法（通称メトロポリス法）</strong>という、モンテカルロ法の一種を用いています。これは、系のエネルギー状態を確率的に変化させることで、熱平衡状態を再現する手法です。
+        </p>
+        <p>
+            具体的には、以下の手順を繰り返します。
+        </p>
+        <ol>
+            <li>スピンを一つランダムに選びます。</li>
+            <li>そのスピンを反転させた場合のエネルギーの変化量 (ΔE) を計算します。</li>
+            <li>もしエネルギーが下がる場合 (ΔE < 0) は、そのスピンを<strong>必ず反転</strong>させます。</li>
+            <li>もしエネルギーが上がる場合 (ΔE > 0) は、温度 (T) に応じた確率 ( e<sup>-ΔE/T</sup> ) で<strong>確率的に反転</strong>させます。温度が高いほど、エネルギーが高い状態にも移りやすくなります。</li>
+        </ol>
+        <p>
+            この単純なルールを多数のスピンに対して何度も繰り返すことで、系全体が最も安定な状態（またはその近くの準安定状態）へと自然に移行していく様子をシミュレートできます。
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
